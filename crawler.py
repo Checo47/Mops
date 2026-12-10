@@ -86,10 +86,11 @@ def parse_detail(raw_text: str, cells: list[str]) -> Announcement:
 
 def wait_for_detail(page: Page, timeout_seconds: int = 10) -> str:
     for _ in range(timeout_seconds * 2):
-        text = page.locator("body").inner_text(timeout=5)
+        # Playwright timeout is milliseconds; timeout=5 would mean only 5 ms.
+        text = page.locator("body").inner_text(timeout=5_000)
         if len(text) > 200 and any(marker in text for marker in DETAIL_MARKERS):
             return text
-        page.wait_for_timeout(500)
+        page.wait_for_timeout(750)
     raise RuntimeError(f"詳細頁未載入：{page.url}")
 
 
@@ -157,7 +158,7 @@ def run() -> None:
                     print(f"[{number}] 失敗：{error}")
                 finally:
                     if detail is not None and detail != page:
-                        detail.close()
+                        detail.close()ㄋ
                     elif same_page:
                         page.go_back(wait_until="domcontentloaded", timeout=30_000)
                         page.wait_for_timeout(500)
