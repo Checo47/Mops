@@ -43,7 +43,14 @@ def classify(title: str, raw_text: str) -> str:
         "dividend": ("股利", "股息", "盈餘分派", "除權", "除息"),
         "asset_transaction": ("取得或處分資產", "取得資產", "處分資產", "有價證券", "不動產"),
         "insider_holding": ("內部人", "持股異動", "董事持股", "設質", "申報轉讓"),
-        "fundamental_event": ("產能", "新廠", "法說會", "轉投資", "併購", "資金貸與", "背書保證", "訴訟", "內部控制"),
+        "operations": ("產能", "新廠", "生產", "接單", "出貨"),
+        "merger_investment": ("轉投資", "併購", "合併", "收購"),
+        "financing_guarantee": ("資金貸與", "背書保證"),
+        "fundraising": ("現金增資", "發行新股", "可轉換公司債", "有價證券"),
+        "management_change": ("董事", "經理人", "董監事", "人事異動"),
+        "legal_regulatory": ("訴訟", "處分", "裁罰", "法規", "違約"),
+        "investor_event": ("法說會", "投資人說明會", "法人說明會"),
+        "governance": ("內部控制", "公司治理", "審計委員會", "薪酬委員會"),
     }
     for category, keywords in rules.items():
         if any(keyword in text for keyword in keywords):
