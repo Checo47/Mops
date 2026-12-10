@@ -2,9 +2,17 @@ name: MOPS crawler
 
 on:
   workflow_dispatch:
-  schedule:
-    # Every 15 minutes. GitHub may start scheduled jobs a little later.
-    - cron: "7,22,37,52 * * * *"
+    inputs:
+      max_items:
+        description: "本次最多抓取幾筆公告"
+        required: false
+        default: "20"
+        type: string
+      source:
+        description: "觸發來源"
+        required: false
+        default: "google-sheets"
+        type: string
 
 concurrency:
   group: mops-crawler
@@ -34,4 +42,4 @@ jobs:
         env:
           INGEST_URL: ${{ secrets.INGEST_URL }}
           INGEST_SECRET: ${{ secrets.INGEST_SECRET }}
-          MAX_ITEMS: "20"
+          MAX_ITEMS: ${{ inputs.max_items || '20' }}
