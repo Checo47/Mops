@@ -158,7 +158,7 @@ def run() -> None:
                     print(f"[{number}] 失敗：{error}")
                 finally:
                     if detail is not None and detail != page:
-                        detail.close()ㄋ
+                        detail.close()
                     elif same_page:
                         page.go_back(wait_until="domcontentloaded", timeout=30_000)
                         page.wait_for_timeout(500)
